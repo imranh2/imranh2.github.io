@@ -2,22 +2,33 @@
 layout: post
 title: "Adventures with On-prem Kubernetes (Kubespray) with Ingress (ingress-nginx) and a Load Balancer (MetalLB)"
 date: 2020-05-21 14:45
-last_modified_at: 2022-08-27 11:43
+last_modified_at: 2026-12-31 18:00
 ---
 
-Setting up a on-prem Kubernetes cluster with all the bells and whistles
+Setting up an on-prem Kubernetes cluster with all the bells and whistles
+
+**Update 31/12/2026:** This post is from 2020 and is **out of date**, treat it as a 
+rough guide to how the bits fit together and don't copy and paste it. The main things 
+to know:
+
+* `ingress-nginx` has been [retired](https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/) 
+and stopped getting fixes, including security ones, after March 2026. Don't use it for 
+anything new.
+* The `extensions/v1beta1` Ingress in the test at the end was removed in Kubernetes 
+1.22, use `networking.k8s.io/v1` which has a slightly different layout.
+* The Kubespray and MetalLB options have changed, check their current docs.
 
 **Update 29/03/2022:** I'd mistakenly called `"ingress-nginx"` `"NGINX Ingress"`, 
 the 2 are different products not to be confused.
 
-`ingress-nginx` is made by Google and is FOSS while `NGINX Ingress` is made by F5 and is commercial.
+`ingress-nginx` is a Kubernetes community project and is FOSS while `NGINX Ingress` is made by F5 and is commercial.
 
 **Update 11/07/2020:** Include information about MetalLB changes
 
 # Preface
 
 I honestly wish I'd found [this blog](https://medium.com/@futuredon/kubernetes-on-prem-demo-using-gns3-kubespray-nginx-ingress-frr-and-metallb-part-1-4b872a6fa89e) 
-before I started my journey, it's a little old but still basically holds ups in 2020.
+before I started my journey, it's a little old but still basically holds up in 2020.
 
 [Part 2](https://medium.com/@futuredon/kubernetes-on-prem-demo-using-gns3-kubespray-nginx-ingress-frr-and-metallb-part-2-4f11ace36c00) 
 is a little out of date with regards to how to deploy the ingress 
@@ -241,7 +252,7 @@ external connection is being terminated. For HTTP(S)
 there's `X-FORWARDED-FOR`. Setting 
 `externalTrafficPolicy: Cluster` to `Local` ***and*** using BGP 
 instead of layer2 to announce will let you see the real IP for 
-non-HTTP application [allegadly](https://metallb.universe.tf/usage/#local-traffic-policy-1).
+non-HTTP application [allegedly](https://metallb.universe.tf/usage/#local-traffic-policy-1).
 
 * Kubernetes API `EXTERNAL-IP` - As we now have a load balancer 
 we could give the kubernetes API itself a `EXTERNAL-IP`. Then 

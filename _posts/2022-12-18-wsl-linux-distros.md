@@ -2,7 +2,7 @@
 layout: post
 title: "Easily Importing distros in to WSL"
 date: 2022-12-18 19:20
-last_modified_at: 2022-12-18 19:20
+last_modified_at: 2026-12-31 18:00
 ---
 
 Did you know you can take a docker container and WSL it?
@@ -13,26 +13,40 @@ We won't go over [installing WSL](https://learn.microsoft.com/en-us/windows/wsl/
 
 Lets say we want debian bookworm
 
-0. `export CONTAINER='debian:bookworm'`
-1. `podman run -t $CONTAINER bash ls`
-2. `export CONTAINER_ID=$(podman container ls -a | grep -i $CONTAINER | awk '{print$1}')`
-3. `podman export $CONTAINER_ID > /mnt/c/Users/$USER/$(echo $CONTAINER | sed s/:/-/).tar`
+From an existing Linux install (`docker` works as well as `podman`), changing 
+`WIN_USER` to your Windows username:
 
-Then from Windows/Powershell
-
-4. `wsl.exe --import --version 2 debian-bookworm 'C:\Users\$USER\debian-bookworm' 'C:\Users\$USER\debian-bookworm.tar'`
-
+```bash
+export CONTAINER='debian:bookworm'
+export WIN_USER='imranh'
+export CONTAINER_ID=$(podman create "$CONTAINER")
+podman export "$CONTAINER_ID" > "/mnt/c/Users/$WIN_USER/debian-bookworm.tar"
+podman rm "$CONTAINER_ID"
 ```
-First arg is the distro name
 
-Second arg is the folder in which to store the distro
+Then from Windows/Powershell:
 
-Third arg is the source .tar file for the distro
+```powershell
+wsl.exe --import debian-bookworm "$env:USERPROFILE\debian-bookworm" "$env:USERPROFILE\debian-bookworm.tar" --version 2
+```
+
+* First arg is the distro name
+* Second arg is the folder in which to store the distro
+* Third arg is the source .tar file for the distro
+
+And start it with:
+
+```powershell
+wsl.exe --distribution debian-bookworm
 ```
 
 # Setting a different User
 
+You'll be root by default. Inside the new distro (container images are pretty bare so 
+`sudo` needs installing):
+
 ```bash
+apt update && apt install sudo
 export NEW_USER=imranh
 useradd -m -G sudo -s /bin/bash "$NEW_USER"
 passwd "$NEW_USER"
@@ -42,29 +56,35 @@ passwd "$NEW_USER"
 echo -e "[user]\ndefault=$NEW_USER" >> /etc/wsl.conf
 ```
 
+Then terminate the distro (see below) and start it again for it to take effect.
+
 
 # Useful WSL Commands
 
 ## List all WSL Instances/Distros
 
-```Powershell
+```powershell
 wsl --list --all --verbose
 ```
 
-## Shutdown an instance
+## Stop one instance
 
-```Powershell
-wsl --shutdown <name>
+```powershell
+wsl --terminate <name>
 ```
 
-OR
+## Stop everything
 
-```Powershell
-wsl --terminate <name>
+This stops **all** your distros and the WSL VM itself:
+
+```powershell
+wsl --shutdown
 ```
 
 ## Delete WSL Instance
 
-```Powershell
+**This deletes all the files in the distro**, there's no undo:
+
+```powershell
 wsl --unregister <name>
 ```
