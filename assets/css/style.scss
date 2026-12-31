@@ -1,0 +1,141 @@
+---
+---
+
+// The theme's own styles (from remote_theme), my changes are below
+@import "plain";
+
+$text-width: 680px;
+$code-bg: #f4f4f4;
+$grey: #6b6b6b;
+
+// ---- Sidebar ----
+
+main .about .tagline {
+  color: $grey;
+}
+
+// The avatar has a lot of empty space below it, so crop that out
+main .about img {
+  display: block;
+  width: 130px;
+  height: 75px;
+  object-fit: cover;
+  object-position: top;
+}
+
+@media screen and (max-width: 768px) {
+  main .about .about-header.condensed .about-title img {
+    width: 75px;
+    height: 42px;
+    max-height: none;
+  }
+}
+
+// ---- Text ----
+
+.post,
+.post-title,
+.posts-labelgroup {
+  max-width: $text-width;
+}
+
+.post {
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.75;
+  overflow-wrap: break-word;
+
+  a {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+
+    &:hover {
+      border-bottom: 0;
+      text-decoration-thickness: 2px;
+    }
+  }
+
+  h1, h2, h3, h4 {
+    line-height: 1.3;
+    margin: 1.6em 0 0.6em;
+  }
+
+  h1 { font-size: 26px; }
+  h2 { font-size: 22px; }
+  h3 { font-size: 19px; }
+  h4 { font-size: 17px; }
+
+  > :first-child { margin-top: 10px; }
+}
+
+// The post title should be the biggest thing on the page
+.post-container .post-title {
+  font-size: 34px;
+
+  @media screen and (max-width: 768px) {
+    font-size: 30px;
+  }
+}
+
+.posts > li + li:not(:nth-child(2)) {
+  margin-top: 45px;
+}
+
+// ---- Code ----
+
+.post code {
+  font-size: 0.88em;
+  background-color: $code-bg;
+  padding: 0.15em 0.35em;
+  border-radius: 3px;
+}
+
+// Languages the highlighter doesn't know (exim, dovecot) come out as a plain <pre>,
+// so style every block here and not just the highlighted ones
+.post div.highlight {
+  padding: 0;
+  background: none;
+}
+
+.post pre {
+  margin: 1.2em 0;
+  padding: 15px 20px;
+  overflow-x: auto;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #3f4f54;
+  background-color: $code-bg;
+  border-radius: 3px;
+
+  code {
+    font-size: inherit;
+    line-height: inherit;
+    padding: 0;
+    background: none;
+    overflow-wrap: normal;
+  }
+}
+
+// Same colours as the theme (Solarized) but dark enough to read on grey
+.highlight {
+  .cm, .c1, .cs, .c, .sb { color: #5f6c6c; }
+  .cp, .kn, .kp, .k, .o, .ow, .gi { color: #5c6a00; }
+  .gd, .m, .mf, .mh, .mi, .mo, .il,
+  .s, .s1, .s2, .sc, .si, .ss, .sx { color: #1a756e; }
+  .nb { color: #7d5f00; }
+  .gh, .gu, .kc, .nc, .ne, .ni, .no, .se { color: #b33f0f; }
+  .kd, .kr, .nd, .nf, .nt, .nv, .bp, .vc, .vg, .vi { color: #1c6ba3; }
+  .err, .gr, .kt, .sr { color: #c02a27; }
+}
+
+// ---- Tables ----
+
+// Scroll wide tables on their own instead of the whole page
+.post table {
+  display: block;
+  max-width: 100%;
+  margin: 1.2em 0;
+  overflow-x: auto;
+  font-size: 15px;
+  line-height: 1.5;
+}

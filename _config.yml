@@ -28,6 +28,10 @@ plainwhite:
     twitter: imranh2
     github: imranh2
     #linkedIn:
+  condensed_mobile: # smaller header on phones
+    - home
+    - post
+    - page
   navigation:
     - title: About
       url: "/about"
